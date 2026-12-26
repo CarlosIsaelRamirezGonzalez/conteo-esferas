@@ -97,11 +97,11 @@ k = K\, r_{\text{ef}}, \qquad c = 2\zeta\sqrt{k\, m_{\text{ef}}}
 $$
 
 $$
-F_n = \max\!\left(k\,\delta - c\, v_n,\ 0\right) \qquad \text{(resorte + amortiguador; solo empuja)}
+F_n = \max\left(k\,\delta - c\, v_n,\ 0\right) \qquad \text{(resorte + amortiguador; solo empuja)}
 $$
 
 $$
-F_t = \min\!\left(c\,\lVert \mathbf v_t \rVert,\ \mu F_n\right) \qquad \text{(fricción tangencial con tope de Coulomb)}
+F_t = \min\left(c\,\lVert \mathbf v_t \rVert,\ \mu F_n\right) \qquad \text{(fricción tangencial con tope de Coulomb)}
 $$
 
 $$
@@ -138,7 +138,12 @@ margen de 0.4 cm. Se reconstruye cuando alguna esfera se mueve más de la mitad 
 
 - **Fracción ocupada $\phi$:** contando voxeles de 2 mm. Contar esferas enteras por su centro tiene mucho
   error con esferas de 6 cm.
-- **Total por cm² de cara:** $n_i = \dfrac{\#\{\text{centros de tamaño } i \text{ en la región}\}}{\text{área de la región}}$
+- **Total por cm² de cara:** cuántos centros de esferas de cada tamaño caen en la región, entre su área:
+
+$$
+n_i = \frac{C_i}{A_{\text{región}}}, \qquad C_i = \text{número de centros de tamaño } i \text{ dentro de la región}
+$$
+
 - **Visibles por cm² de cara:** las que tocan el acrílico, con su borde a menos de 0.08 cm:
   $z - r < 0.08$ (enfrente) o $t - (z + r) < 0.08$ (atrás).
 - **Proporción total/visible** de cada tamaño:
